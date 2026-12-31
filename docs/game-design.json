@@ -1,0 +1,123 @@
+{
+  "name": "Super Bear Kart Adventure",
+  "repo": "solo23cute/Super-Bear-Kart-Adventure",
+  "status": "design_handoff_not_built",
+  "single_player_only": true,
+  "multiplayer": false,
+  "ai_opponents": true,
+  "platform_targets": [
+    "windows",
+    "android"
+  ],
+  "core_modes": [
+    "circuit",
+    "adventure",
+    "street",
+    "off-road",
+    "stunt",
+    "transform"
+  ],
+  "muse_confirmed_concepts": [
+    "bears racing with a puffle riding along (cosmetic passenger)",
+    "three sample tracks: land, water, car-boat-plane transform",
+    "drift boosts, honey items, missions, challenge coins",
+    "Turbo Paw fast class",
+    "garage collect different cars with honey earned",
+    "sample target 4 racers/3 tracks; v1 concept 8 racers/8 tracks",
+    "standalone game, own repo"
+  ],
+  "sample_tracks": [
+    {
+      "name": "Bear Circuit",
+      "mode": "circuit",
+      "setting": "forest stadium asphalt",
+      "laps": 3,
+      "status": "prototype_base"
+    },
+    {
+      "name": "Splashway Coast",
+      "mode": "adventure-transform",
+      "setting": "coast water route",
+      "laps": 3,
+      "status": "to_build"
+    },
+    {
+      "name": "Sky Island Hop",
+      "mode": "adventure-transform-stunt",
+      "setting": "canyon sky islands",
+      "laps": 3,
+      "status": "to_build"
+    }
+  ],
+  "v1_expansion_tracks": [
+    {
+      "name": "Bear City Street",
+      "mode": "street",
+      "setting": "city streets",
+      "laps": 3
+    },
+    {
+      "name": "Muddy Trail Run",
+      "mode": "off-road",
+      "setting": "forest mud",
+      "laps": 3
+    },
+    {
+      "name": "Sky Ramp Park",
+      "mode": "stunt",
+      "setting": "stunt park",
+      "laps": 2
+    },
+    {
+      "name": "Honey Harbor Rally",
+      "mode": "adventure",
+      "setting": "harbor market roads",
+      "laps": "checkpoint"
+    },
+    {
+      "name": "Bear Den Grand Prix",
+      "mode": "circuit-cup",
+      "setting": "mixed bear den",
+      "laps": 3
+    }
+  ],
+  "karts": [
+    {
+      "name": "Bear Racer MK-I Red",
+      "class": "balanced",
+      "unlock": "default"
+    },
+    {
+      "name": "Bear Racer MK-I Blue",
+      "class": "Turbo Paw fast",
+      "unlock": "honey"
+    },
+    {
+      "name": "Bear Racer MK-I Forest",
+      "class": "off-road",
+      "unlock": "honey"
+    },
+    {
+      "name": "Transform Kart TBD",
+      "class": "transform-adventure",
+      "unlock": "mission/challenge"
+    }
+  ],
+  "systems": [
+    "lap_checkpoint",
+    "ai_opponents",
+    "drift_boost",
+    "honey_items",
+    "missions",
+    "challenge_coins",
+    "stunt_score",
+    "transform_gates",
+    "local_save",
+    "garage_unlocks"
+  ],
+  "build_release": {
+    "tested": false,
+    "signed": false,
+    "official_bear_den_store_apk": false
+  }
+}
