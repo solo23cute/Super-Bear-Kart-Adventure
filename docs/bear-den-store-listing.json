@@ -1,0 +1,17 @@
+﻿{
+  "id": "super-bear-kart-adventure",
+  "name": "Super Bear Kart Adventure",
+  "type": "game",
+  "platforms": ["android", "windows"],
+  "status": "prototype",
+  "official_apk": false,
+  "single_player_only": true,
+  "multiplayer": false,
+  "summary": "Standalone single-player bear kart/adventure racing prototype (circuit/street/off-road/stunt). AI opponents allowed. No multiplayer.",
+  "repo": "https://github.com/solo23cute/Super-Bear-Kart-Adventure",
+  "download": "",
+  "version": "0.1.0-prototype",
+  "tested": false,
+  "signed": false,
+  "notes": "Do not publish as official APK until tested, signed, and approved. Preserve original Muse decisions/assets."
+}
