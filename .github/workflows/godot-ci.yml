@@ -1,0 +1,27 @@
+name: Godot project validation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  headless-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Godot 4.3
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q Godot_v4.3-stable_linux.x86_64.zip
+          chmod +x Godot_v4.3-stable_linux.x86_64
+      - name: Import project and validate scripts
+        run: ./Godot_v4.3-stable_linux.x86_64 --headless --editor --path . --quit
+      - name: Start default game scene
+        run: timeout 12s ./Godot_v4.3-stable_linux.x86_64 --headless --path . --quit-after 8
