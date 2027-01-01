@@ -20,6 +20,7 @@ var lap_progress := 0.0
 var last_checkpoint := -1
 var laps := 0
 var finished := false
+var race_active := false
 var _visual: Node3D
 var _camera_anchor: Node3D
 
@@ -74,6 +75,13 @@ func _mat(color: Color) -> StandardMaterial3D:
     return m
 
 func _physics_process(delta: float) -> void:
+    if not race_active:
+        throttle_input = 0.0
+        steer_input = 0.0
+        speed = 0.0
+        velocity = Vector3.ZERO
+        move_and_slide()
+        return
     if finished:
         throttle_input = 0.0
         speed = move_toward(speed, 0.0, braking * delta)

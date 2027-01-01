@@ -10,7 +10,7 @@ var player: SBKAKart
 var racers: Array[SBKAKart] = []
 var ai_path: Array[Vector3] = []
 var checkpoint_angles: Array[float] = []
-var player_checkpoint := -1
+var player_checkpoint := 9
 var player_laps := 0
 var race_time := 0.0
 var race_started := false
@@ -112,7 +112,7 @@ func _build_track() -> void:
 
 func _build_racers() -> void:
     var colors := [Color(0.92,0.12,0.16),Color(0.12,0.55,0.95),Color(1.0,0.62,0.08),Color(0.55,0.2,0.85),Color(0.1,0.72,0.48)]
-    player = _make_kart(true, colors[0], Vector3(-4,0.2,-TRACK_B-5), 0.0)
+    player = _make_kart(true, colors[0], Vector3(0,0.2,-TRACK_B), -PI/2)
     racers.append(player)
     for i in AI_COUNT:
         var lane := float(i%2)*5.0-2.5
@@ -174,6 +174,8 @@ func _process(delta: float) -> void:
         countdown -= delta
         if countdown <= 0.0:
             race_started = true
+            for racer in racers:
+                racer.race_active = true
             banner.text = "GO!"
             await get_tree().create_timer(1.0).timeout
             banner.text = ""
@@ -195,7 +197,7 @@ func _update_checkpoints() -> void:
         angle += TAU
     var checkpoint := int(floor(angle/TAU*12.0)) % 12
     if checkpoint != player_checkpoint:
-        if player_checkpoint == 11 and checkpoint == 0:
+        if player_checkpoint == 8 and checkpoint == 9:
             player_laps += 1
             if player_laps >= TOTAL_LAPS:
                 race_finished = true

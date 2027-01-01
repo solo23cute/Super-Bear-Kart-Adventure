@@ -1,29 +1,23 @@
-﻿# Super Bear Kart Adventure (starter project)
+# Super Bear Kart Adventure
 
-Standalone single-player kart racing/adventure game (no multiplayer). 
-This package was assembled from the verified Muse prototype plus a starter project structure, UI/art placeholders, and a handoff summary.
+Standalone single-player kart racing/adventure game. AI opponents are allowed. Multiplayer, online races and split-screen are out of scope.
 
-## Confirmed scope (from Muse/user context)
-- Separate game/repo (NOT part of Super Bear Rush).
-- Single-player only; AI opponents allowed.
-- Kart racing + adventure racing + street racing + off-road + stunts + circuit racing.
-- No multiplayer/online/split-screen.
-- Preserve original project decisions/assets; do not invent replacement lore.
+## Current playable prototype
 
-## What's included
-- `prototype/` - original 5-file Godot prototype (verified source).
-- `scenes/` and `scripts/` - starter Godot 4 project files expanded from prototype.
-- `assets/ui/` - realistic-style UI/pause/menu assets (SVG/PNG).
-- `assets/cars/` - realistic-style kart concept art (SVG/PNG) for Muse handoff.
-- `docs/MUSE_HANDOFF_SUMMARY.md` - what was done / what remains.
+The default Godot project opens the procedural Grand Prix prototype in `scenes/main.tscn`. It builds an oval circuit, player kart, four AI racers, follow camera, countdown, HUD, checkpoints, three-lap finish flow, drift and mini-turbo from source.
 
-## Run (prototype/starter)
-1. Open in Godot 4.2+.
-2. Run `scenes/main.tscn` (or `prototype/main.tscn`).
-3. Controls: Arrow keys/WASD drive, Space drift/boost.
+## Run locally
 
-## Next dev steps
-- Create GitHub repo `solo23cute/Super-Bear-Kart-Adventure` and push this package.
-- Replace concept art with final in-game 3D models/textures.
-- Add tracks (street/off-road/stunt/circuit), AI tuning, adventure hub/checkpoints.
-- Add menus/settings/save, Android/Windows exports, Bear Den Store listing.
+1. Install Godot 4.3 or newer (4.x).
+2. Import this repository's `project.godot`.
+3. Run the project and allow the first asset import to finish.
+
+Controls: W/Up accelerate; S/Down reverse; A/Left and D/Right steer; Space brake; Shift drift (release for mini-turbo); Esc quits the prototype.
+
+## Verification
+
+GitHub Actions performs a clean headless editor import and starts the default scene for a short smoke run. This checks project parsing and startup, not full interactive gameplay or Android/Windows export readiness. Real-device and desktop playtests remain required before a public release.
+
+## Production work remaining
+
+The prototype is a foundation, not a finished commercial game. Next milestones: real kart/character models, multiple track disciplines, garage and track selection, settings, save/progression, audio, mobile controls, optimized Android/Windows exports and hands-on playtesting. Existing concept art and the original prototype are retained.
